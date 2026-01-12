@@ -1,0 +1,10 @@
+services:
+  php:
+    build: ./
+    volumes:
+      - ./:/srv/app
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0

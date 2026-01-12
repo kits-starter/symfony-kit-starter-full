@@ -1,0 +1,27 @@
+services:
+  php:
+    ports:
+      - '80:80'
+    user: 'root'
+
+  db:
+    ports:
+      - '3306:3306'
+    environment:
+      MYSQL_DATABASE: app
+      MYSQL_ROOT_PASSWORD: root
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    depends_on:
+      - db
+    ports:
+      - '8080:80'
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      PMA_HOST: db
+
+  mailer:
+    image: schickling/mailcatcher
+    ports:
+      - '1080:1080'
